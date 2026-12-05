@@ -24,7 +24,7 @@ Neste branch (`feat/stack`) o primeiro domínio de dados é **veículos**. Novas
 ```
 fleetmonitor/
 ├── docker-compose.yml
-├── api/
+├── backend/
 │   ├── Dockerfile
 │   ├── package.json
 │   ├── tsconfig.json
@@ -34,7 +34,7 @@ fleetmonitor/
 │       └── db/
 │           ├── schema.ts   # Schema do Drizzle
 │           └── index.ts    # Conexão com o Postgres
-└── web/
+└── frontend/
     ├── Dockerfile
     ├── package.json
     ├── tsconfig.json
@@ -56,10 +56,10 @@ fleetmonitor/
 
 ## 3. Convenções de Código
 
-- Código, identificadores TypeScript e rotas técnicas: inglês. Os nomes físicos das tabelas PostgreSQL são pt-BR e ficam declarados em `api/src/db/schema.ts`.
+- Código, identificadores TypeScript e rotas técnicas: inglês. Os nomes físicos das tabelas PostgreSQL são pt-BR e ficam declarados em `backend/src/db/schema.ts`.
 - Interface e copy visível: português (pt-BR).
 - TypeScript estrito (`strict`, `noUncheckedIndexedAccess`).
-- Schema e queries só em `api/src/db`.
+- Schema e queries só em `backend/src/db`.
 - Variáveis de ambiente via `.env` (nunca commitar segredos). Modelo em `.env.example`.
 - Frontend fala com a API pelo proxy Vite `/api` → `http://localhost:3000`.
 - Pacotes novos: `bun add` / `bun add -d`, nunca npm/pnpm neste repo.

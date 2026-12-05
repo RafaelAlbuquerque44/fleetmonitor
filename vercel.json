@@ -3,12 +3,12 @@
   "bunVersion": "1.4.x",
   "services": {
     "api": {
-      "root": "api",
+      "root": "backend",
       "framework": "hono",
       "entrypoint": "src/vercel.ts"
     },
     "web": {
-      "root": "web",
+      "root": "frontend",
       "framework": "vite",
       "rewrites": [
         { "source": "/(.*)", "destination": "/index.html" }

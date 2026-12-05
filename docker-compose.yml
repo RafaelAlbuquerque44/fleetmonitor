@@ -19,7 +19,7 @@ services:
       retries: 10
 
   api:
-    build: ./api
+    build: ./backend
     restart: unless-stopped
     expose:
       - "3000"
@@ -47,7 +47,7 @@ services:
       start_period: 10s
 
   public-demo-seed:
-    build: ./api
+    build: ./backend
     profiles: ["tools"]
     environment:
       DATABASE_URL: postgres://${POSTGRES_APP_USER:-fleetmonitor_app}:${POSTGRES_APP_PASSWORD:?Set POSTGRES_APP_PASSWORD in .env}@postgres:5432/${POSTGRES_DB:-fleetmonitor}
@@ -61,7 +61,7 @@ services:
         condition: service_healthy
 
   migrator:
-    build: ./api
+    build: ./backend
     profiles: ["tools"]
     environment:
       DATABASE_URL: postgres://${POSTGRES_APP_USER:-fleetmonitor_app}:${POSTGRES_APP_PASSWORD:?Set POSTGRES_APP_PASSWORD in .env}@postgres:5432/${POSTGRES_DB:-fleetmonitor}
@@ -74,7 +74,7 @@ services:
         condition: service_healthy
 
   web:
-    build: ./web
+    build: ./frontend
     restart: unless-stopped
     ports:
       - "127.0.0.1:${WEB_PORT:-8080}:8080"

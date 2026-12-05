@@ -1,1 +1,0 @@
-cd api && bun run dev

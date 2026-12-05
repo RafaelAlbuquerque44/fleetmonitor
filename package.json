@@ -1,4 +1,18 @@
 {
+  "name": "fleetmonitor",
+  "private": true,
+  "scripts": {
+    "dev": "bun run dev.ts",
+    "dev:backend": "bun --cwd backend run dev",
+    "dev:frontend": "bun --cwd frontend run dev",
+    "build": "bun --cwd frontend run build",
+    "build:frontend": "bun --cwd frontend run build",
+    "typecheck": "bun --cwd backend run typecheck && bun --cwd frontend run build",
+    "typecheck:backend": "bun --cwd backend run typecheck",
+    "test": "bun test",
+    "db:migrate": "bun --cwd backend run db:migrate",
+    "db:seed": "bun --cwd backend run db:seed"
+  },
   "dependencies": {},
   "devDependencies": {
     "cross-env": "^10.1.0"
